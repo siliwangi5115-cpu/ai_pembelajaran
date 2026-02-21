@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografis: Revolusi AI dalam Pembelajaran</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+
+    <!-- Google Fonts: Roboto for Material Feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Custom Config & Palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        // Vibrant Palette: "Digital Future"
+                        brand: {
+                            dark: '#1e1b4b',   // Indigo 950
+                            primary: '#4f46e5', // Indigo 600
+                            accent: '#06b6d4',  // Cyan 500
+                            pop: '#f43f5e',     // Rose 500
+                            surface: '#ffffff',
+                            bg: '#f3f4f6'       // Gray 100
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Chart Container Logic - Mandatory for Layout Control */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%; /* Adapts to grid column */
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px; /* Base height */
+            max-height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        /* Material Design Cards */
+        .card {
+            background-color: white;
+            border-radius: 0.75rem; /* rounded-xl */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Timeline/Flowchart Connectors (CSS Only, No SVG) */
+        .connector-line {
+            width: 2px;
+            background-color: #cbd5e1;
+            height: 100%;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body class="bg-brand-bg text-gray-800 font-sans antialiased">
+
+    <!-- HEADER / HERO SECTION -->
+    <header class="bg-gradient-to-r from-brand-dark to-brand-primary text-white py-12 px-4 shadow-lg">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="text-4xl md:text-6xl font-black mb-4 tracking-tight">
+                AI DALAM PEMBELAJARAN
+            </h1>
+            <p class="text-xl md:text-2xl font-light text-brand-accent max-w-3xl mx-auto">
+                Mengubah Paradigma Pendidikan Menuju Masa Depan yang Adaptif dan Personal
+            </p>
+            <div class="mt-8 flex justify-center gap-4 flex-wrap">
+                <span class="bg-white/10 px-4 py-2 rounded-full border border-brand-accent/50 text-sm backdrop-blur-sm">
+                    🚀 Personalisasi
+                </span>
+                <span class="bg-white/10 px-4 py-2 rounded-full border border-brand-accent/50 text-sm backdrop-blur-sm">
+                    ⚡ Efisiensi
+                </span>
+                <span class="bg-white/10 px-4 py-2 rounded-full border border-brand-accent/50 text-sm backdrop-blur-sm">
+                    🧠 Inovasi
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT GRID -->
+    <main class="max-w-7xl mx-auto p-4 md:p-8 space-y-12">
+
+        <!-- SECTION 1: PERSONALIZATION (Goal: Compare) -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-brand-dark border-l-8 border-brand-pop pl-4">1. Personalisasi & Adaptabilitas</h2>
+                <p class="mt-3 text-lg text-gray-600 leading-relaxed">
+                    Kekuatan utama AI terletak pada kemampuannya untuk menyesuaikan materi dengan kebutuhan unik setiap siswa.
+                    Berbeda dengan metode "satu ukuran untuk semua", sistem adaptif memberikan umpan balik <em>real-time</em>
+                    dan mendeteksi risiko akademis lebih dini.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Text/Stat Context -->
+                <div class="card flex flex-col justify-center space-y-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-brand-primary mb-2">Metode Tradisional vs. Adaptif</h3>
+                        <p class="text-sm text-gray-500">
+                            Data menunjukkan peningkatan signifikan dalam retensi materi dan keterlibatan siswa ketika menggunakan sistem tutor virtual berbasis AI dibandingkan metode konvensional.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-center">
+                        <div class="bg-brand-bg p-4 rounded-lg">
+                            <span class="block text-4xl font-bold text-brand-pop">+45%</span>
+                            <span class="text-xs font-bold text-gray-500 uppercase">Keterlibatan Siswa</span>
+                        </div>
+                        <div class="bg-brand-bg p-4 rounded-lg">
+                            <span class="block text-4xl font-bold text-brand-accent">-30%</span>
+                            <span class="text-xs font-bold text-gray-500 uppercase">Waktu Remedial</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualization: Grouped Bar Chart -->
+                <div class="card">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-4 text-center">Dampak Intervensi Dini AI</h3>
+                    <div class="chart-container">
+                        <canvas id="personalizationChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-gray-400 mt-2">Perbandingan skor rata-rata sebelum dan sesudah integrasi sistem tutor cerdas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: EFFICIENCY (Goal: Inform/Proportion) -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-brand-dark border-l-8 border-brand-accent pl-4">2. Efisiensi Pengajaran</h2>
+                <p class="mt-3 text-lg text-gray-600 leading-relaxed">
+                    AI tidak menggantikan guru, melainkan memberdayakan mereka. Dengan mengotomatisasi tugas administratif
+                    seperti penilaian dan presensi, guru dapat fokus pada strategi pengajaran yang lebih efektif dan interaksi manusia.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Chart: Doughnut (Admin Workload) -->
+                <div class="card col-span-1">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2 text-center">Alokasi Waktu Guru</h3>
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="efficiencyChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-gray-500 mt-4">
+                        Otomatisasi AI memangkas beban administratif secara drastis.
+                    </p>
+                </div>
+
+                <!-- Process Flow: Structured HTML (Goal: Organize) -->
+                <div class="card col-span-1 lg:col-span-2 bg-gradient-to-br from-brand-dark to-brand-primary text-white">
+                    <h3 class="text-xl font-bold mb-6 border-b border-brand-accent/30 pb-2">Siklus Strategi Pengajaran Berbasis Data</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 h-full items-center relative">
+                        <!-- Step 1 -->
+                        <div class="bg-white/10 backdrop-blur p-4 rounded-lg border border-white/20 text-center relative z-10">
+                            <div class="text-4xl mb-2">📊</div>
+                            <h4 class="font-bold text-brand-accent">Pengumpulan Data</h4>
+                            <p class="text-xs mt-2 text-gray-200">AI melacak kehadiran & nilai secara otomatis.</p>
+                        </div>
+                        
+                        <!-- Connector Visual (Hidden on mobile) -->
+                        <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-brand-accent/30 -translate-y-1/2 z-0"></div>
+
+                        <!-- Step 2 -->
+                        <div class="bg-white/10 backdrop-blur p-4 rounded-lg border border-white/20 text-center relative z-10">
+                            <div class="text-4xl mb-2">⚙️</div>
+                            <h4 class="font-bold text-brand-accent">Analisis Pola</h4>
+                            <p class="text-xs mt-2 text-gray-200">Algoritma mengidentifikasi kesenjangan pemahaman siswa.</p>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="bg-white/10 backdrop-blur p-4 rounded-lg border border-white/20 text-center relative z-10">
+                            <div class="text-4xl mb-2">🎯</div>
+                            <h4 class="font-bold text-brand-accent">Strategi Responsif</h4>
+                            <p class="text-xs mt-2 text-gray-200">Guru merancang intervensi yang tepat sasaran.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: 21st CENTURY SKILLS (Goal: Relationships/Radar) -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-brand-dark border-l-8 border-brand-primary pl-4">3. Pengembangan Skill Abad 21</h2>
+                <p class="mt-3 text-lg text-gray-600 leading-relaxed">
+                    Melalui lingkungan pembelajaran yang imersif dan inkuiri adaptif, AI mendukung pengembangan keterampilan lunak (soft skills) yang krusial.
+                    Sistem pakar bertindak sebagai penasihat, membantu siswa berpikir kritis tanpa rasa frustrasi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="card order-2 md:order-1">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-4 text-center">Profil Kompetensi Siswa (AI vs Konvensional)</h3>
+                    <div class="chart-container">
+                        <canvas id="skillsRadarChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="order-1 md:order-2 space-y-4">
+                    <div class="bg-white p-6 rounded-l-2xl border-r-4 border-brand-pop shadow-sm">
+                        <h4 class="font-bold text-brand-dark text-lg">Berpikir Kritis</h4>
+                        <p class="text-gray-600 text-sm mt-1">AI menyajikan skenario kompleks yang menuntut analisis mendalam, bukan sekadar hafalan.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-l-2xl border-r-4 border-brand-accent shadow-sm">
+                        <h4 class="font-bold text-brand-dark text-lg">Inovasi & Kreativitas</h4>
+                        <p class="text-gray-600 text-sm mt-1">Teknologi imersif menciptakan lingkungan dinamis yang memicu eksplorasi ide baru.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-l-2xl border-r-4 border-brand-primary shadow-sm">
+                        <h4 class="font-bold text-brand-dark text-lg">Kolaborasi</h4>
+                        <p class="text-gray-600 text-sm mt-1">Platform cerdas memfasilitasi kerja kelompok dengan pembagian peran yang optimal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: CHALLENGES & ETHICS (Goal: Relationships/Complex) -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-brand-dark border-l-8 border-brand-pop pl-4">4. Tantangan & Etika</h2>
+                <p class="mt-3 text-lg text-gray-600 leading-relaxed">
+                    Implementasi AI tidak tanpa hambatan. Keamanan data, bias algoritmik, dan kesenjangan digital (urban vs rural)
+                    merupakan isu kritis yang harus ditangani untuk memastikan kesetaraan akses.
+                </p>
+            </div>
+
+            <div class="card w-full">
+                <h3 class="text-lg font-semibold text-gray-700 mb-2">Peta Risiko Implementasi AI (Dampak vs. Urgensi)</h3>
+                <p class="text-sm text-gray-500 mb-4">Visualisasi 3D ini memetakan tantangan utama. Ukuran bola merepresentasikan kompleksitas penanganan.</p>
+                
+                <!-- Plotly Container (WebGL used to avoid SVG requirement constraints) -->
+                <div id="ethicsPlot" class="w-full h-[500px] border border-gray-100 rounded-lg"></div>
+            </div>
+        </section>
+
+        <!-- CONCLUSION -->
+        <footer class="bg-brand-dark text-white rounded-t-3xl mt-12 p-8 md:p-12 text-center">
+            <h2 class="text-3xl font-bold mb-4">Masa Depan Pendidikan Ada di Sini</h2>
+            <p class="max-w-2xl mx-auto text-gray-300 mb-8">
+                Dengan mengatasi tantangan etis dan mengoptimalkan kolaborasi antara manusia dan mesin, 
+                AI menjanjikan ekosistem pembelajaran yang lebih inklusif, efisien, dan memberdayakan.
+            </p>
+            <div class="text-sm text-gray-500 pt-8 border-t border-gray-700">
+                Visualisasi Data Berdasarkan Materi: "AI dalam Pembelajaran"
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- UTILITY: Label Splitter (16 chars limit) ---
+        function splitLabel(str, maxLen = 16) {
+            if (str.length <= maxLen) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length <= maxLen) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // --- GLOBAL CHART CONFIG ---
+        Chart.defaults.font.family = "'Roboto', sans-serif";
+        Chart.defaults.color = '#4b5563';
+        
+        // Tooltip Callback for Multiline support
+        const tooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // --- CHART 1: Personalization (Grouped Bar) ---
+        const ctxPersonal = document.getElementById('personalizationChart').getContext('2d');
+        const personalLabels = ['Pemahaman Konsep', 'Kecepatan Belajar', 'Penyelesaian Masalah', 'Kepuasan Belajar'];
+        
+        new Chart(ctxPersonal, {
+            type: 'bar',
+            data: {
+                labels: personalLabels.map(l => splitLabel(l)),
+                datasets: [
+                    {
+                        label: 'Metode Konvensional',
+                        data: [65, 55, 60, 70],
+                        backgroundColor: '#cbd5e1', // Gray
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'AI Adaptif',
+                        data: [85, 90, 88, 92],
+                        backgroundColor: '#4f46e5', // Brand Primary
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: tooltipConfig,
+                    legend: { position: 'bottom' }
+                },
+                scales: {
+                    y: { beginAtZero: true, max: 100 }
+                }
+            }
+        });
+
+        // --- CHART 2: Efficiency (Doughnut) ---
+        const ctxEff = document.getElementById('efficiencyChart').getContext('2d');
+        const effLabels = ['Administrasi Manual', 'Interaksi Siswa', 'Perencanaan Strategi'];
+        
+        new Chart(ctxEff, {
+            type: 'doughnut',
+            data: {
+                labels: effLabels.map(l => splitLabel(l)),
+                datasets: [{
+                    data: [20, 50, 30], // After AI
+                    backgroundColor: [
+                        '#e2e8f0', // Admin reduced
+                        '#06b6d4', // Interaction (Cyan)
+                        '#4f46e5'  // Strategy (Indigo)
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: tooltipConfig,
+                    legend: { position: 'bottom' },
+                    title: {
+                        display: true,
+                        text: 'Pasca-Implementasi AI',
+                        position: 'top'
+                    }
+                },
+                cutout: '70%'
+            }
+        });
+
+        // --- CHART 3: Skills (Radar) ---
+        const ctxSkills = document.getElementById('skillsRadarChart').getContext('2d');
+        const skillLabels = ['Berpikir Kritis', 'Kreativitas', 'Kolaborasi', 'Komunikasi', 'Literasi Digital', 'Pemecahan Masalah'];
+
+        new Chart(ctxSkills, {
+            type: 'radar',
+            data: {
+                labels: skillLabels.map(l => splitLabel(l)),
+                datasets: [{
+                    label: 'Pengembangan Skill dengan AI',
+                    data: [90, 85, 88, 80, 95, 92],
+                    fill: true,
+                    backgroundColor: 'rgba(244, 63, 94, 0.2)', // Brand Pop transparent
+                    borderColor: '#f43f5e',
+                    pointBackgroundColor: '#f43f5e',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#f43f5e'
+                }, {
+                    label: 'Baseline (Tanpa AI)',
+                    data: [65, 60, 70, 70, 60, 65],
+                    fill: true,
+                    backgroundColor: 'rgba(203, 213, 225, 0.2)',
+                    borderColor: '#94a3b8',
+                    pointBackgroundColor: '#94a3b8',
+                    pointBorderColor: '#fff',
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: tooltipConfig,
+                    legend: { position: 'bottom' }
+                },
+                scales: {
+                    r: {
+                        angleLines: { color: '#e2e8f0' },
+                        grid: { color: '#e2e8f0' },
+                        pointLabels: {
+                            font: { size: 11, weight: 'bold' }
+                        },
+                        suggestedMin: 50,
+                        suggestedMax: 100
+                    }
+                }
+            }
+        });
+
+        // --- CHART 4: Ethics (Plotly 3D Bubble - WebGL) ---
+        // Using Plotly to visualize 3 variables: Impact (X), Urgency (Y), Complexity (Size)
+        // Explicitly using Scatter3d (WebGL) to avoid SVG constraints for the graph itself.
+        
+        const riskData = {
+            x: [8, 9, 6, 7, 5], // Impact
+            y: [9, 7, 8, 5, 6], // Urgency
+            z: [5, 6, 4, 3, 2], // Visibility (Z-axis visual layer)
+            text: ['Keamanan Data', 'Bias Algoritmik', 'Kesenjangan Digital', 'Kesiapan Guru', 'Keaslian Konten'],
+            mode: 'markers+text',
+            type: 'scatter3d', 
+            marker: {
+                size: [30, 25, 40, 20, 15], // Represents Complexity/Difficulty
+                color: ['#f43f5e', '#4f46e5', '#06b6d4', '#1e1b4b', '#94a3b8'],
+                opacity: 0.8
+            },
+            textposition: 'top center',
+            textfont: {
+                family: 'Roboto',
+                size: 12,
+                color: '#1e1b4b'
+            }
+        };
+
+        const layoutPlotly = {
+            margin: { l: 0, r: 0, b: 0, t: 0 },
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            scene: {
+                xaxis: { title: 'Dampak Sistemik' },
+                yaxis: { title: 'Urgensi Penanganan' },
+                zaxis: { title: '' }, // Hide Z title as it's just for depth
+                camera: {
+                    eye: {x: 1.5, y: 1.5, z: 0.5}
+                }
+            },
+            showlegend: false
+        };
+
+        const configPlotly = {
+            responsive: true,
+            displayModeBar: false
+        };
+
+        Plotly.newPlot('ethicsPlot', [riskData], layoutPlotly, configPlotly);
+
+    </script>
+</body>
+</html>
